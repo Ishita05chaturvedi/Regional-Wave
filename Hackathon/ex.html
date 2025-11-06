@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image with Action Buttons and Comments</title>
+    <style>
+        /* Basic layout and body styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5f5;
+        }
+
+        /* Image styling */
+        .image-container {
+            position: relative;
+            width: fit-content;
+            background-color: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Button container at the upper-right side */
+        .button-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 15px; /* Space between buttons */
+        }
+
+        /* Styling for action buttons */
+        .action-btn {
+            width: 45px;
+            height: 45px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* Hover effect for buttons */
+        .action-btn:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Click effect to indicate button functionality */
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Icon styles */
+        .action-btn img {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Comments section styling */
+        .comments-section {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .comment {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            position: relative; /* For positioning the delete button */
+        }
+
+        .comment img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .comment-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-content p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .comment-actions {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        /* Comment input styling */
+        .comment-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .comment-input button {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .comment-input button:hover {
+            background-color: #0a58ca;
+        }
+
+        /* Delete button styling */
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            color: #ff4d4d; /* Red color for delete */
+        }
+
+        .liked .action-btn img {
+            filter: grayscale(0%);
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container" id="imageContainer">
+        <!-- Main Image -->
+        <img src="https://via.placeholder.com/1200x800" alt="Full Image" id="mainImage">
+
+        <!-- Action Buttons at the top-right -->
+        <div class="button-container">
+            <!-- Like Button -->
+            <button class="action-btn" onclick="likeImage()">
+                <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Like Icon">
+            </button>
+
+            <!-- Download Button -->
+            <a href="https://via.placeholder.com/1200x800" download="image.jpg" class="action-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/709/709511.png" alt="Download Icon">
+            </a>
+
+            <!-- Share Button -->
+            <button class="action-btn" onclick="shareImage()">
+                <img src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png" alt="Share Icon">
+            </button>
+
+            <!-- Comment Button -->
+            <button class="action-btn" onclick="scrollToComments()">
+                <img src="https://cdn-icons-png.flaticon.com/512/2462/2462719.png" alt="Comment Icon">
+            </button>
+        </div>
+    </div>
+
+    <!-- Comments Section Below Image -->
+    <div class="comments-section" id="comments">
+        <div class="comment">
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Avatar">
+            <div class="comment-content">
+                <p><strong>Garima</strong> Jay Shree Radhe Krishn 🙏</p>
+                <div class="comment-actions">
+                    <span>2 months ago</span>
+                    <span>Reply</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="comment">
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Avatar">
+            <div class="comment-content">
+                <p><strong>Sitaram</strong> 🙏 🍁🌸</p>
+                <div class="comment-actions">
+                    <span>3 months ago</span>
+                    <span>Reply</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comment input box -->
+        <div class="comment-input">
+            <input type="text" placeholder="Add a comment..." id="commentText">
+            <button onclick="addComment()">Post</button>
+        </div>
+    </div>
+
+    <script>
+        // Variable to track if image is liked
+        let isLiked = false;
+
+        // Like functionality
+        function likeImage() {
+            const imageContainer = document.getElementById('imageContainer');
+            isLiked = !isLiked;
+            if (isLiked) {
+                imageContainer.classList.add('liked');
+            } else {
+                imageContainer.classList.remove('liked');
+            }
+            alert(isLiked ? 'You liked the image!' : 'You unliked the image!');
+        }
+
+        // Function to handle sharing
+        function shareImage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out this image!',
+                    url: 'https://via.placeholder.com/1200x800'
+                }).then(() => {
+                    console.log('Thanks for sharing!');
+                }).catch(console.error);
+            } else {
+                alert('Share feature is not supported in your browser.');
+            }
+        }
+
+        // Scroll to comments section when comment button is clicked
+        function scrollToComments() {
+            document.getElementById('comments').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add new comment functionality
+        function addComment() {
+            const commentText = document.getElementById('commentText').value;
+            if (commentText.trim()) {
+                const commentsSection = document.querySelector('.comments-section');
+                
+                const newComment = document.createElement('div');
+                newComment.classList.add('comment', 'user-comment');
+                
+                newComment.innerHTML = `
+                    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Avatar">
+                    <div class="comment-content">
+                        <p><strong>You</strong> ${commentText}</p>
+                        <div class="comment-actions">
+                            <span>Just now</span>
+                            <span>Reply</span>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteComment(this)">🗑️</button>
+                `;
+                
+                commentsSection.insertBefore(newComment, commentsSection.lastElementChild);
+                document.getElementById('commentText').value = '';
+            } else {
+                alert('Please enter a comment before posting.');
+            }
+        }
+
+        // Delete comment functionality
+        function deleteComment(button) {
+            const comment = button.parentElement;
+            comment.remove();
+        }
+    </script>
+</body>
+</html>
