@@ -30,7 +30,3 @@ It aims to make technology **more accessible, inclusive, and engaging** for dive
 
 1. Go to the GitHub repository and **copy the project link**.  
 2. Open **VS Code** or any preferred editor.  
-3. In the terminal, type:  
-   ```bash
-   git clone https://github.com/yourusername/RegionalWave.git
-
